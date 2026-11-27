@@ -1,14 +1,22 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Markdown Preview</title>
-    <link rel="stylesheet" data-theme-stylesheet href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4/dist/water.min.css">
+    <link
+      rel="stylesheet"
+      data-theme-stylesheet
+      href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4/dist/water.min.css"
+    />
     <style>
-      [hidden] { display: none !important; }
-      #source { box-sizing: border-box; }
-      html[data-css-theme]:not([data-css-theme="water"]) #document table {
+      [hidden] {
+        display: none !important;
+      }
+      #source {
+        box-sizing: border-box;
+      }
+      html[data-css-theme]:not([data-css-theme='water']) #document table {
         display: block;
         max-width: 100%;
         overflow-x: auto;
@@ -36,21 +44,23 @@
       </nav>
       <p id="theme-status" role="status" aria-live="polite" hidden></p>
     </header>
-    <hr>
+    <hr />
     <main>
       <section id="home">
         <h1>Markdown, in view.</h1>
         <p>Open a public Markdown file from GitHub, a Gist, or a URL.</p>
         <form id="form">
           <label for="source">Markdown source</label>
-          <input id="source" type="text" placeholder="GitHub URL, Gist ID, or raw URL" required autofocus>
+          <input id="source" type="text" placeholder="GitHub URL, Gist ID, or raw URL" required autofocus />
           <button type="submit">Preview</button>
         </form>
         <div>
           <p>Share a preview by adding a source after <code>?</code>:</p>
-          <p><code>?GIST_ID/filename.md</code><br>
-            <code>?owner/repo/branch/path/to/file.md</code><br>
-            <code>?https://example.com/README.md</code></p>
+          <p>
+            <code>?GIST_ID/filename.md</code><br />
+            <code>?owner/repo/branch/path/to/file.md</code><br />
+            <code>?https://example.com/README.md</code>
+          </p>
           <p>Direct URLs must permit cross-origin requests. Private files are not supported.</p>
           <p>Your theme choice is saved in this browser, not in shared links.</p>
         </div>
@@ -71,11 +81,19 @@
         axist: [{ href: 'https://cdn.jsdelivr.net/npm/axist@1.0.1/dist/axist.min.css' }],
         bamboo: [{ href: 'https://cdn.jsdelivr.net/npm/bamboo.css@1.4.0/dist/bamboo.min.css' }],
         chimera: [{ href: 'https://cdn.jsdelivr.net/npm/chimeracss@1.6.2/build/chimera.css' }],
-        classless: [{ href: 'https://cdn.jsdelivr.net/gh/emareg/classlesscss@42bdf1dcf7e444d5bb9cf75603eef88322a8f6bd/docs/classless.css' }],
+        classless: [
+          {
+            href: 'https://cdn.jsdelivr.net/gh/emareg/classlesscss@42bdf1dcf7e444d5bb9cf75603eef88322a8f6bd/docs/classless.css',
+          },
+        ],
         dev: [{ href: 'https://cdn.jsdelivr.net/npm/@intergrav/dev.css@6.0.0' }],
         simple: [{ href: 'https://cdn.jsdelivr.net/npm/simpledotcss@2.3.7/simple.min.css' }],
-        shadcn: [{ href: 'https://cdn.jsdelivr.net/gh/Nandaleio/shadcn-classless@b3f94b5772db8fec81aa5389520a0a3bc7342a91/dist/shadcn-classless.css' }],
-        blades: [{ href: 'https://cdn.jsdelivr.net/npm/@anyblades/blades@3.1.3/css/blades.min.css' }]
+        shadcn: [
+          {
+            href: 'https://cdn.jsdelivr.net/gh/Nandaleio/shadcn-classless@b3f94b5772db8fec81aa5389520a0a3bc7342a91/dist/shadcn-classless.css',
+          },
+        ],
+        blades: [{ href: 'https://cdn.jsdelivr.net/npm/@anyblades/blades@3.1.3/css/blades.min.css' }],
       };
       let activeTheme = 'water';
 
@@ -115,7 +133,7 @@
               Promise.all(links.map(({ loaded }) => loaded)),
               new Promise((resolve, reject) => {
                 timeout = setTimeout(() => reject(new Error('The selected theme took too long to load.')), 15000);
-              })
+              }),
             ]);
           } catch (error) {
             links.forEach(({ link }) => link.remove());
@@ -129,7 +147,9 @@
           document.querySelectorAll('link[data-theme-stylesheet]').forEach((link) => {
             if (!links.some((item) => item.link === link)) link.remove();
           });
-          links.forEach(({ link, media }) => { link.media = media; });
+          links.forEach(({ link, media }) => {
+            link.media = media;
+          });
           activeTheme = name;
           document.documentElement.dataset.cssTheme = name;
           document.querySelectorAll('body > header, body > main').forEach((element) => {
@@ -168,7 +188,8 @@
 
       function parseSource(value, decodeFilename) {
         const gist = value.match(/^([a-f\d]{5,})(?:\/([^?&]+))?(?:[=&].*)?$/i);
-        if (gist) return { gistId: gist[1], filename: gist[2] && decodeFilename ? decodeURIComponent(gist[2]) : gist[2] || '' };
+        if (gist)
+          return { gistId: gist[1], filename: gist[2] && decodeFilename ? decodeURIComponent(gist[2]) : gist[2] || '' };
 
         if (!/^https?:\/\//i.test(value)) {
           if (/^[a-z][a-z\d+.-]*:/i.test(value) || value.startsWith('//')) {
@@ -177,9 +198,10 @@
           const parts = value.split('/');
           return {
             url: new URL(value, location.href).href,
-            fallback: parts.length >= 3 && parts.every((part) => part)
-              ? 'https://raw.githubusercontent.com/' + parts.join('/') + (parts.length === 3 ? '/README.md' : '')
-              : null
+            fallback:
+              parts.length >= 3 && parts.every((part) => part)
+                ? 'https://raw.githubusercontent.com/' + parts.join('/') + (parts.length === 3 ? '/README.md' : '')
+                : null,
           };
         }
 
@@ -194,7 +216,10 @@
         if (url.hostname === 'github.com') {
           const match = url.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
           if (!match) throw new Error('Use a GitHub file URL containing /blob/.');
-          return { url: 'https://raw.githubusercontent.com/' + match[1] + '/' + match[2] + '/' + match[3], view: url.href };
+          return {
+            url: 'https://raw.githubusercontent.com/' + match[1] + '/' + match[2] + '/' + match[3],
+            view: url.href,
+          };
         }
         return { url: url.href };
       }
@@ -233,8 +258,14 @@
         const files = Object.values(gist.files || {});
         const file = source.filename
           ? files.find((item) => item.filename === source.filename)
-          : files.find((item) => /^readme\.md$/i.test(item.filename)) || files.find((item) => /\.(md|markdown|mdown|mkd)$/i.test(item.filename));
-        if (!file) throw new Error(source.filename ? 'The requested file was not found in this Gist.' : 'No Markdown file was found in this Gist.');
+          : files.find((item) => /^readme\.md$/i.test(item.filename)) ||
+            files.find((item) => /\.(md|markdown|mdown|mkd)$/i.test(item.filename));
+        if (!file)
+          throw new Error(
+            source.filename
+              ? 'The requested file was not found in this Gist.'
+              : 'No Markdown file was found in this Gist.'
+          );
         const text = file.truncated || typeof file.content !== 'string' ? await fetchText(file.raw_url) : file.content;
         return { text, base: file.raw_url, view: gist.html_url };
       }
@@ -245,10 +276,11 @@
         status.hidden = false;
         status.textContent = 'Loading Markdown...';
         try {
-          if (!window.marked) throw new Error('The Markdown parser could not be loaded. Check your connection and try again.');
+          if (!window.marked)
+            throw new Error('The Markdown parser could not be loaded. Check your connection and try again.');
           const [source, sanitizer] = await Promise.all([
             loadSource(parseSource(value, decodeFilename)),
-            import('https://cdn.jsdelivr.net/npm/sanitize-html@2/+esm')
+            import('https://cdn.jsdelivr.net/npm/sanitize-html@2/+esm'),
           ]);
           const sanitizeHtml = sanitizer.default;
           const clean = sanitizeHtml(marked.parse(source.text), {
@@ -260,18 +292,21 @@
               code: ['class'],
               ol: ['start'],
               th: ['align'],
-              td: ['align']
+              td: ['align'],
             },
             allowedSchemes: ['http', 'https', 'mailto', 'tel'],
             allowedSchemesByTag: { img: ['http', 'https'] },
             allowedClasses: { code: [/^language-[\w-]+$/] },
-            exclusiveFilter: (frame) => frame.tag === 'input' && frame.attribs.type !== 'checkbox'
+            exclusiveFilter: (frame) => frame.tag === 'input' && frame.attribs.type !== 'checkbox',
           });
           article.innerHTML = clean;
           updateTableFocus();
           const headingIds = new Set();
           for (const heading of article.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-            const slug = heading.textContent.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+            const slug = heading.textContent
+              .toLowerCase()
+              .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '')
+              .replace(/\s/g, '-');
             let id = slug;
             let suffix = 1;
             while (headingIds.has(id)) id = slug + '-' + suffix++;
@@ -282,7 +317,11 @@
             const attribute = element.tagName === 'A' ? 'href' : 'src';
             const target = element.getAttribute(attribute);
             if (attribute === 'href' && target.startsWith('#')) continue;
-            try { element.setAttribute(attribute, new URL(target, source.base).href); } catch { element.removeAttribute(attribute); }
+            try {
+              element.setAttribute(attribute, new URL(target, source.base).href);
+            } catch {
+              element.removeAttribute(attribute);
+            }
           }
           for (const checkbox of article.querySelectorAll('input')) checkbox.disabled = true;
           const heading = article.querySelector('h1');

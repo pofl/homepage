@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Florian Polster - Developer</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Caslon+Display&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Caslon+Display&display=swap"
+    />
     <script type="module" src="https://unpkg.com/html-include-element@0.3.0"></script>
     <style>
       :root {
@@ -37,7 +40,7 @@
       body {
         background-color: var(--bg-color);
         color: var(--text-main);
-        font-family: "DM Mono", monospace;
+        font-family: 'DM Mono', monospace;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -73,7 +76,7 @@
         }
 
         h1 {
-          font-family: "Libre Caslon Display", Georgia, serif;
+          font-family: 'Libre Caslon Display', Georgia, serif;
           font-size: clamp(var(--heading-size-min), var(--heading-size-fluid), var(--heading-size-max));
           font-weight: 400;
           letter-spacing: 0;
@@ -86,10 +89,7 @@
           /* Interpolate from the bio minimum to its capped maximum over h1's range. */
           font-size: clamp(
             var(--bio-size-min),
-            calc(
-              var(--bio-size-min) +
-                (100vw - var(--heading-size-fluid-min)) * var(--bio-growth-rate)
-            ),
+            calc(var(--bio-size-min) + (100vw - var(--heading-size-fluid-min)) * var(--bio-growth-rate)),
             var(--bio-size-max)
           );
           color: var(--text-muted);
@@ -135,7 +135,6 @@
           }
         }
       }
-
     </style>
   </head>
   <body>

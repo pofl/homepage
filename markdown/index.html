@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Markdown Preview</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4/dist/water.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4/dist/water.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/marked@18/lib/marked.umd.js"></script>
   </head>
   <body>
     <header>
       <a href="?">[Home]</a>
       <a id="source-link" hidden>[Source]</a>
-      <hr>
+      <hr />
     </header>
     <main>
       <section id="home">
@@ -20,15 +20,17 @@
         <form id="form">
           <label for="source">Markdown source</label>
           <div>
-            <input id="source" type="text" placeholder="GitHub URL, Gist ID, or raw URL" required autofocus>
+            <input id="source" type="text" placeholder="GitHub URL, Gist ID, or raw URL" required autofocus />
             <button type="submit">Preview</button>
           </div>
         </form>
         <div>
           <p>Share a preview by adding a source after <code>?</code>:</p>
-          <p><code>?GIST_ID/filename.md</code><br>
-            <code>?owner/repo/branch/path/to/file.md</code><br>
-            <code>?https://github.com/owner/repo/blob/main/README.md</code></p>
+          <p>
+            <code>?GIST_ID/filename.md</code><br />
+            <code>?owner/repo/branch/path/to/file.md</code><br />
+            <code>?https://github.com/owner/repo/blob/main/README.md</code>
+          </p>
           <p>Direct URLs must permit cross-origin requests. Private files are not supported.</p>
         </div>
       </section>
@@ -49,7 +51,8 @@
 
       function parseSource(value, decodeFilename) {
         const gist = value.match(/^([a-f\d]{5,})(?:\/([^?&]+))?(?:[=&].*)?$/i);
-        if (gist) return { gistId: gist[1], filename: gist[2] && decodeFilename ? decodeURIComponent(gist[2]) : gist[2] || '' };
+        if (gist)
+          return { gistId: gist[1], filename: gist[2] && decodeFilename ? decodeURIComponent(gist[2]) : gist[2] || '' };
 
         if (!/^https?:\/\//i.test(value)) {
           if (/^[a-z][a-z\d+.-]*:/i.test(value) || value.startsWith('//')) {
@@ -58,9 +61,10 @@
           const parts = value.split('/');
           return {
             url: new URL(value, location.href).href,
-            fallback: parts.length >= 3 && parts.every((part) => part)
-              ? 'https://raw.githubusercontent.com/' + parts.join('/') + (parts.length === 3 ? '/README.md' : '')
-              : null
+            fallback:
+              parts.length >= 3 && parts.every((part) => part)
+                ? 'https://raw.githubusercontent.com/' + parts.join('/') + (parts.length === 3 ? '/README.md' : '')
+                : null,
           };
         }
 
@@ -75,7 +79,10 @@
         if (url.hostname === 'github.com') {
           const match = url.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
           if (!match) throw new Error('Use a GitHub file URL containing /blob/.');
-          return { url: 'https://raw.githubusercontent.com/' + match[1] + '/' + match[2] + '/' + match[3], view: url.href };
+          return {
+            url: 'https://raw.githubusercontent.com/' + match[1] + '/' + match[2] + '/' + match[3],
+            view: url.href,
+          };
         }
         return { url: url.href };
       }
@@ -114,8 +121,14 @@
         const files = Object.values(gist.files || {});
         const file = source.filename
           ? files.find((item) => item.filename === source.filename)
-          : files.find((item) => /^readme\.md$/i.test(item.filename)) || files.find((item) => /\.(md|markdown|mdown|mkd)$/i.test(item.filename));
-        if (!file) throw new Error(source.filename ? 'The requested file was not found in this Gist.' : 'No Markdown file was found in this Gist.');
+          : files.find((item) => /^readme\.md$/i.test(item.filename)) ||
+            files.find((item) => /\.(md|markdown|mdown|mkd)$/i.test(item.filename));
+        if (!file)
+          throw new Error(
+            source.filename
+              ? 'The requested file was not found in this Gist.'
+              : 'No Markdown file was found in this Gist.'
+          );
         const text = file.truncated || typeof file.content !== 'string' ? await fetchText(file.raw_url) : file.content;
         return { text, base: file.raw_url, view: gist.html_url };
       }
@@ -126,10 +139,11 @@
         status.hidden = false;
         status.textContent = 'Loading Markdown...';
         try {
-          if (!window.marked) throw new Error('The Markdown parser could not be loaded. Check your connection and try again.');
+          if (!window.marked)
+            throw new Error('The Markdown parser could not be loaded. Check your connection and try again.');
           const [source, sanitizer] = await Promise.all([
             loadSource(parseSource(value, decodeFilename)),
-            import('https://cdn.jsdelivr.net/npm/sanitize-html@2/+esm')
+            import('https://cdn.jsdelivr.net/npm/sanitize-html@2/+esm'),
           ]);
           const sanitizeHtml = sanitizer.default;
           const clean = sanitizeHtml(marked.parse(source.text), {
@@ -141,17 +155,20 @@
               code: ['class'],
               ol: ['start'],
               th: ['align'],
-              td: ['align']
+              td: ['align'],
             },
             allowedSchemes: ['http', 'https', 'mailto', 'tel'],
             allowedSchemesByTag: { img: ['http', 'https'] },
             allowedClasses: { code: [/^language-[\w-]+$/] },
-            exclusiveFilter: (frame) => frame.tag === 'input' && frame.attribs.type !== 'checkbox'
+            exclusiveFilter: (frame) => frame.tag === 'input' && frame.attribs.type !== 'checkbox',
           });
           article.innerHTML = clean;
           const headingIds = new Set();
           for (const heading of article.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-            const slug = heading.textContent.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+            const slug = heading.textContent
+              .toLowerCase()
+              .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '')
+              .replace(/\s/g, '-');
             let id = slug;
             let suffix = 1;
             while (headingIds.has(id)) id = slug + '-' + suffix++;
@@ -162,7 +179,11 @@
             const attribute = element.tagName === 'A' ? 'href' : 'src';
             const target = element.getAttribute(attribute);
             if (attribute === 'href' && target.startsWith('#')) continue;
-            try { element.setAttribute(attribute, new URL(target, source.base).href); } catch { element.removeAttribute(attribute); }
+            try {
+              element.setAttribute(attribute, new URL(target, source.base).href);
+            } catch {
+              element.removeAttribute(attribute);
+            }
           }
           for (const checkbox of article.querySelectorAll('input')) checkbox.disabled = true;
           const heading = article.querySelector('h1');
