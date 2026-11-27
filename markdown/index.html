@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Markdown Preview</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4/dist/water.min.css" />
+    <link id="theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4/dist/water.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/marked@18/lib/marked.umd.js"></script>
   </head>
   <body>
@@ -43,6 +43,7 @@
       const status = document.getElementById('status');
       const article = document.getElementById('document');
       const sourceLink = document.getElementById('source-link');
+      const theme = document.getElementById('theme');
 
       document.getElementById('form').addEventListener('submit', (event) => {
         event.preventDefault();
@@ -192,12 +193,14 @@
           for (const checkbox of article.querySelectorAll('input')) checkbox.disabled = true;
           const heading = article.querySelector('h1');
           if (heading) document.title = heading.textContent + ' | Markdown Preview';
+          theme.href = 'https://cdn.jsdelivr.net/npm/bamboo.css@1.4.0/dist/bamboo.min.css';
           status.hidden = true;
           article.hidden = false;
           sourceLink.href = source.view;
           sourceLink.hidden = false;
           if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
         } catch (error) {
+          theme.href = 'https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4/dist/water.min.css';
           home.hidden = false;
           status.textContent = error.message || 'Could not load this Markdown file.';
           status.setAttribute('role', 'alert');
