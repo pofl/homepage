@@ -162,7 +162,11 @@
             allowedClasses: { code: [/^language-[\w-]+$/] },
             exclusiveFilter: (frame) => frame.tag === 'input' && frame.attribs.type !== 'checkbox',
           });
-          article.innerHTML = clean;
+          if ('setHTML' in Element.prototype) {
+            article.setHTML(clean);
+          } else {
+            article.innerHTML = clean;
+          }
           const headingIds = new Set();
           for (const heading of article.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
             const slug = heading.textContent
