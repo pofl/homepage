@@ -39,7 +39,6 @@
         .eyebrow,
         .meta,
         .time,
-        .tag,
         .summary {
           font:
             700 11px/1.4 'Courier New',
@@ -126,11 +125,11 @@
       @scope (.journeys) {
         :scope {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 64px;
+          gap: 56px;
           font-family: sans-serif;
         }
-        section {
+        .journey {
+          container: journey / inline-size;
           padding-top: 36px;
         }
         .section-heading {
@@ -151,143 +150,168 @@
         .summary {
           text-align: right;
         }
-        ol {
-          list-style: none;
-          margin: 0;
-          padding: 0;
+        .legs {
+          padding-top: 8px;
         }
-        li {
+        .leg {
           display: grid;
-          grid-template-columns: 5em 1fr;
-          gap: 0;
+          grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+          gap: clamp(32px, 6cqi, 64px);
+          padding-block: 24px;
         }
-        .time {
-          padding: 20px 14px 20px 0;
-          color: var(--muted);
-          text-align: right;
-        }
-        .time strong {
-          display: block;
-          font-size: 17px;
-          letter-spacing: 0;
-        }
-        .time.bold strong {
-          color: var(--ink);
-        }
-        .detail {
+        .route {
           position: relative;
-          border-left: 1px solid var(--line);
-          padding: 18px 0 18px 22px;
+          padding-inline-end: 16px;
         }
-        .event .detail::before {
+        .route::before {
+          content: '';
+          position: absolute;
+          inset-inline-start: calc(3rem - 0.5px);
+          inset-block-start: 43px;
+          inset-block-end: 92px;
+          inline-size: 1px;
+          background: var(--line);
+        }
+        .stop {
+          display: grid;
+          grid-template-columns: 6rem minmax(0, 1fr);
+          min-block-size: 92px;
+        }
+        .stop + .stop {
+          margin-top: 12px;
+        }
+        .time-column {
+          position: relative;
+          padding-inline-end: 20px;
+        }
+        .origin .time-column::before {
           content: '';
           position: absolute;
           z-index: 1;
-          left: -5px;
-          top: 26px;
-          width: 9px;
-          height: 9px;
-          background: var(--ink);
+          inset-inline-start: calc(50% - 4px);
+          inset-block-start: 39px;
+          inline-size: 8px;
+          block-size: 8px;
           border-radius: 50%;
+          background: var(--mode-color);
         }
-        .event .detail::after {
+        .stop:not(.origin) .time-column::before {
           content: '';
           position: absolute;
-          left: -2px;
-          top: 0;
-          bottom: 0;
-          width: 3px;
-          background: linear-gradient(
-            to bottom,
-            var(--incoming, transparent) 30.5px,
-            var(--outgoing, transparent) 30.5px
-          );
+          z-index: 1;
+          inset-inline-start: calc(50% - 4px);
+          inset-block-start: -4px;
+          inline-size: 8px;
+          block-size: 8px;
+          border-radius: 50%;
+          background: var(--mode-color);
         }
-        .air + .event {
-          --incoming: var(--inflight);
+        .time {
+          display: block;
+          color: var(--ink);
+          font:
+            700 22px/32px 'Courier New',
+            monospace;
+          text-align: center;
         }
-        .ground + .event {
-          --incoming: var(--onground);
+        .place {
+          min-inline-size: 0;
         }
-        .rail + .event {
-          --incoming: var(--rail);
-        }
-        .event:has(+ .air) {
-          --outgoing: var(--inflight);
-        }
-        .event:has(+ .ground) {
-          --outgoing: var(--onground);
-        }
-        .event:has(+ .rail) {
-          --outgoing: var(--rail);
-        }
-        .event h3 {
-          margin: 0;
-          font-size: 20px;
+        .place h3 {
+          margin: 0 0 2px;
+          font-size: 24px;
           font-weight: normal;
-          line-height: 1.2;
+          line-height: 1.25;
         }
-        .event p,
-        .span p {
-          margin: 4px 0 0;
+        .place p {
+          margin: 0;
+          font-size: 15px;
+          line-height: 1.45;
+        }
+        .place small {
+          display: block;
+          margin-top: 3px;
           color: var(--muted);
-          font-size: 14px;
+          font-size: 13px;
         }
-        .span .detail {
-          padding-top: 10px;
-          padding-bottom: 10px;
+        .leg-details {
+          min-inline-size: 0;
+          padding-top: 2px;
         }
-        .span .detail::before {
-          content: '';
-          position: absolute;
-          left: -2px;
-          top: 0;
-          bottom: 0;
-          width: 3px;
-          background: var(--onground);
+        .leg-details p {
+          margin: 0 0 7px;
+          line-height: 1.45;
         }
-        .span.air .detail::before {
-          background: var(--inflight);
+        .service {
+          color: var(--mode-color);
+          font:
+            700 12px/1.5 'Courier New',
+            monospace;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
         }
-        .span.rail .detail::before {
-          background: var(--rail);
-        }
-        .span .time {
-          padding-top: 12px;
-        }
-        .tag {
-          color: var(--inflight);
-        }
-        .tag a {
+        .service a {
           color: inherit;
           text-decoration: none;
           &:hover {
             text-decoration: underline;
           }
         }
-        .tag html-include {
+        .service html-include {
           display: inline-block;
           width: 0.8em;
           height: 0.8em;
-          margin-left: 0.35em;
+          margin-inline-start: 0.35em;
           vertical-align: -0.05em;
         }
-        .ground .tag {
+        .detail-meta {
+          color: var(--muted);
+          font-size: 14px;
+        }
+        .air {
+          --mode-color: var(--inflight);
+        }
+        .rail {
+          --mode-color: var(--rail);
+        }
+        .connection {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin: 0;
+          padding: 16px 4px;
+          border-block: 1px solid var(--line);
           color: var(--onground);
+          font-size: 15px;
         }
-        .rail .tag {
-          color: var(--rail);
+        .connection .clock {
+          display: inline-grid;
+          flex: 0 0 1.4rem;
+          place-content: center;
+          inline-size: 1.4rem;
+          block-size: 1.4rem;
+          border: 1px solid currentColor;
+          border-radius: 50%;
+          font:
+            700 12px/1 'Courier New',
+            monospace;
         }
-        @media (max-width: 600px) {
-          :scope {
+        .connection small {
+          color: var(--muted);
+        }
+        @container journey (max-width: 640px) {
+          .leg {
             grid-template-columns: 1fr;
-            gap: 0;
+            gap: 16px;
           }
-          section + section {
-            margin-top: 12px;
+          .route {
+            padding-inline-end: 0;
           }
-          li {
-            grid-template-columns: 88px 1fr;
+          .leg-details {
+            margin-inline-start: 6rem;
+          }
+          .connection {
+            flex-wrap: wrap;
           }
         }
       }
@@ -306,7 +330,7 @@
     <main>
       <header>
         <div class="eyebrow">
-          <a href="index.html" npx prettier --write .>Home</a> · <a href="markdown?url=2026-11-MUC-DEL.md">MD Render</a>
+          <a href="index.html">Home</a> · <a href="markdown?url=2026-11-MUC-DEL.md">MD Render</a>
         </div>
         <div>
           <h1>München<br />nach Indien<span>.</span></h1>
@@ -323,214 +347,250 @@
       </header>
 
       <div class="journeys">
-        <section aria-labelledby="outbound">
+        <section class="journey" aria-labelledby="outbound">
           <div class="section-heading">
             <h2 id="outbound">Hinreise</h2>
             <div class="summary">9.11. – 10.11.<br />Chemnitz → VNS</div>
           </div>
-          <ol>
-            <li class="event">
-              <div class="time bold"><strong>10:54</strong></div>
-              <div class="detail">
-                <p><span class="meta">Chemnitz Hbf</span> <small>Gleis 10</small></p>
+          <div class="legs">
+            <article class="leg rail" aria-label="Zug von Chemnitz nach Hof">
+              <div class="route">
+                <div class="stop origin">
+                  <div class="time-column"><time class="time" datetime="2026-11-09T10:54">10:54</time></div>
+                  <div class="place">
+                    <h3>Chemnitz Hbf</h3>
+                    <p>Regionalbahn nach Hof</p>
+                    <small>Gleis 10</small>
+                  </div>
+                </div>
+                <div class="stop">
+                  <div class="time-column"><time class="time" datetime="2026-11-09T12:31">12:31</time></div>
+                  <div class="place">
+                    <h3>Hof Hbf</h3>
+                    <p>Ankunft</p>
+                    <small>Gleis 4b</small>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="span rail">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">🚄 RE3 (74012) · 1h 37m</div>
-                <p>Chemnitz Hbf nach Hof Hbf</p>
+              <div class="leg-details">
+                <p class="service">🚄 RE3 · Zug 74012</p>
+                <p class="detail-meta">Dauer 1 Std. 37 Min.</p>
+                <p class="detail-meta">Chemnitz Hbf → Hof Hbf</p>
               </div>
-            </li>
-            <li class="event">
-              <div class="time"><strong>12:31</strong></div>
-              <div class="detail">
-                <p><span class="meta">Hof Hbf</span> <small>Gleis 4b</small></p>
+            </article>
+
+            <div class="connection">
+              <span class="clock" aria-hidden="true">◷</span>
+              <strong>Umstieg in Hof · 9 Min.</strong>
+            </div>
+
+            <article class="leg rail" aria-label="Zug von Hof nach München">
+              <div class="route">
+                <div class="stop origin">
+                  <div class="time-column"><time class="time" datetime="2026-11-09T12:40">12:40</time></div>
+                  <div class="place">
+                    <h3>Hof Hbf</h3>
+                    <p>Regionalexpress nach München</p>
+                    <small>Gleis 6a</small>
+                  </div>
+                </div>
+                <div class="stop">
+                  <div class="time-column"><time class="time" datetime="2026-11-09T16:16">16:16</time></div>
+                  <div class="place">
+                    <h3>München Hbf</h3>
+                    <p>Ankunft</p>
+                    <small>Gleis 29</small>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="span ground">
-              <div class="time"></div>
-              <div class="detail"><div class="tag">Umstieg · 9m</div></div>
-            </li>
-            <li class="event">
-              <div class="time bold"><strong>12:40</strong></div>
-              <div class="detail">
-                <p><span class="meta">Hof Hbf</span> <small>Gleis 6a</small></p>
+              <div class="leg-details">
+                <p class="service">🚄 RE2 · Zug 4863</p>
+                <p class="detail-meta">Dauer 3 Std. 36 Min.</p>
+                <p class="detail-meta">Hof Hbf → München Hbf</p>
               </div>
-            </li>
-            <li class="span rail">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">🚄 RE2 (4863) · 3h 36m</div>
-                <p>Hof Hbf nach München Hbf Gl.27-36</p>
+            </article>
+
+            <div class="connection">
+              <span class="clock" aria-hidden="true">◷</span>
+              <strong>In München · 4 Std. 44 Min.</strong>
+              <small>Transfer zum Flughafen</small>
+            </div>
+
+            <article class="leg air" aria-label="Flug von München nach Abu Dhabi">
+              <div class="route">
+                <div class="stop origin">
+                  <div class="time-column"><time class="time" datetime="2026-11-09T21:00">21:00</time></div>
+                  <div class="place">
+                    <h3>München</h3>
+                    <p>Flughafen München (MUC)</p>
+                    <small>Terminal 1</small>
+                  </div>
+                </div>
+                <div class="stop">
+                  <div class="time-column"><time class="time" datetime="2026-11-10T06:35">06:35</time></div>
+                  <div class="place">
+                    <h3>Abu Dhabi</h3>
+                    <p>Zayed International Airport (AUH)</p>
+                    <small>Terminal A</small>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="event">
-              <div class="time"><strong>16:16</strong></div>
-              <div class="detail">
-                <p><span class="meta">München Hbf</span> <small>Gleis 29</small></p>
-              </div>
-            </li>
-            <li class="span ground">
-              <div class="time"></div>
-              <div class="detail"><div class="tag">In München · 4h 44m</div></div>
-            </li>
-            <li class="event">
-              <div class="time bold"><strong>21:00</strong></div>
-              <div class="detail">
-                <p><span class="meta">MUC</span> <small>Terminal 1</small></p>
-              </div>
-            </li>
-            <li class="span air">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">
+              <div class="leg-details">
+                <p class="service">
                   <a href="https://www.flightaware.com/live/flight/ETD128" target="_blank" rel="noopener noreferrer"
                     >✈️ EY 128 <html-include src="external-link.html"></html-include
                   ></a>
-                  · 6h 35m
+                </p>
+                <p class="detail-meta">Boeing 787-9</p>
+                <p class="detail-meta">Dauer 6 Std. 35 Min.</p>
+              </div>
+            </article>
+
+            <div class="connection">
+              <span class="clock" aria-hidden="true">◷</span>
+              <strong>Umstieg in Abu Dhabi · 2 Std. 40 Min.</strong>
+            </div>
+
+            <article class="leg air" aria-label="Flug von Abu Dhabi nach Delhi">
+              <div class="route">
+                <div class="stop origin">
+                  <div class="time-column"><time class="time" datetime="2026-11-10T09:15">09:15</time></div>
+                  <div class="place">
+                    <h3>Abu Dhabi</h3>
+                    <p>Zayed International Airport (AUH)</p>
+                    <small>Terminal A</small>
+                  </div>
                 </div>
-                <p>München nach Abu Dhabi</p>
-                <p><small>Boeing 787-9</small></p>
+                <div class="stop">
+                  <div class="time-column"><time class="time" datetime="2026-11-10T14:10">14:10</time></div>
+                  <div class="place">
+                    <h3>Delhi</h3>
+                    <p>Indira Gandhi Airport (DEL)</p>
+                    <small>Terminal 3</small>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="event">
-              <div class="time"><strong>06:35</strong></div>
-              <div class="detail">
-                <p><span class="meta">AUH</span> <small>Terminal A</small></p>
-              </div>
-            </li>
-            <li class="span ground">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">Am Flughafen · 2h 40m</div>
-                <p>Umstieg in Abu Dhabi</p>
-              </div>
-            </li>
-            <li class="event">
-              <div class="time bold"><strong>09:15</strong></div>
-              <div class="detail">
-                <p><span class="meta">AUH</span> <small>Terminal A</small></p>
-              </div>
-            </li>
-            <li class="span air">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">
+              <div class="leg-details">
+                <p class="service">
                   <a href="https://www.flightaware.com/live/flight/ETD214" target="_blank" rel="noopener noreferrer"
                     >✈️ EY 214 <html-include src="external-link.html"></html-include
                   ></a>
-                  · 3h 25m
+                </p>
+                <p class="detail-meta">Airbus A321LR</p>
+                <p class="detail-meta">Dauer 3 Std. 25 Min.</p>
+              </div>
+            </article>
+
+            <div class="connection">
+              <span class="clock" aria-hidden="true">◷</span>
+              <strong>Umstieg in Delhi · 4 Std. 10 Min.</strong>
+            </div>
+
+            <article class="leg air" aria-label="Flug von Delhi nach Varanasi">
+              <div class="route">
+                <div class="stop origin">
+                  <div class="time-column"><time class="time" datetime="2026-11-10T18:20">18:20</time></div>
+                  <div class="place">
+                    <h3>Delhi</h3>
+                    <p>Indira Gandhi Airport (DEL)</p>
+                    <small>Terminal 3</small>
+                  </div>
                 </div>
-                <p>Abu Dhabi nach Delhi</p>
-                <p><small>Airbus A321LR</small></p>
+                <div class="stop">
+                  <div class="time-column"><time class="time" datetime="2026-11-10T19:55">19:55</time></div>
+                  <div class="place">
+                    <h3>Varanasi</h3>
+                    <p>Lal Bahadur Shastri Airport (VNS)</p>
+                    <small>Ankunft</small>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="event">
-              <div class="time"><strong>14:10</strong></div>
-              <div class="detail">
-                <p><span class="meta">DEL</span> <small>Terminal 3</small></p>
-              </div>
-            </li>
-            <li class="span ground">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">Am Flughafen · 4h 10m</div>
-                <p>Umstieg in Delhi</p>
-              </div>
-            </li>
-            <li class="event">
-              <div class="time bold"><strong>18:20</strong></div>
-              <div class="detail">
-                <p><span class="meta">DEL</span> <small>Terminal 3</small></p>
-              </div>
-            </li>
-            <li class="span air">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">
+              <div class="leg-details">
+                <p class="service">
                   <a href="https://www.flightaware.com/live/flight/AIC3312" target="_blank" rel="noopener noreferrer"
                     >✈️ AI 3312 <html-include src="external-link.html"></html-include
                   ></a>
-                  · 1h 35m
-                </div>
-                <p>Delhi nach Varanasi</p>
-                <p><small>Airbus A320neo</small></p>
+                </p>
+                <p class="detail-meta">Airbus A320neo</p>
+                <p class="detail-meta">Dauer 1 Std. 35 Min.</p>
               </div>
-            </li>
-            <li class="event">
-              <div class="time"><strong>19:55</strong></div>
-              <div class="detail">
-                <p><span class="meta">VNS</span> <small>Varanasi</small></p>
-              </div>
-            </li>
-          </ol>
+            </article>
+          </div>
         </section>
 
-        <section aria-labelledby="return">
+        <section class="journey" aria-labelledby="return">
           <div class="section-heading">
             <h2 id="return">Rückflug</h2>
             <div class="summary">13.12. – 14.12.<br />DEL → MUC</div>
           </div>
-          <ol>
-            <li class="event">
-              <div class="time bold"><strong>22:05</strong></div>
-              <div class="detail">
-                <p><span class="meta">DEL</span> <small>Terminal 3</small></p>
+          <div class="legs">
+            <article class="leg air" aria-label="Flug von Delhi nach Abu Dhabi">
+              <div class="route">
+                <div class="stop origin">
+                  <div class="time-column"><time class="time" datetime="2026-12-13T22:05">22:05</time></div>
+                  <div class="place">
+                    <h3>Delhi</h3>
+                    <p>Indira Gandhi Airport (DEL)</p>
+                    <small>Terminal 3</small>
+                  </div>
+                </div>
+                <div class="stop">
+                  <div class="time-column"><time class="time" datetime="2026-12-14T00:25">00:25</time></div>
+                  <div class="place">
+                    <h3>Abu Dhabi</h3>
+                    <p>Zayed International Airport (AUH)</p>
+                    <small>Terminal A</small>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="span air">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">
+              <div class="leg-details">
+                <p class="service">
                   <a href="https://www.flightaware.com/live/flight/ETD217" target="_blank" rel="noopener noreferrer"
-                    >✈️ EY 217 <html-include src="external-link.html"></html-include
+                    >✈️ EY 217 · Etihad <html-include src="external-link.html"></html-include
                   ></a>
-                  · 3h 50m
+                </p>
+                <p class="detail-meta">Boeing 777-300ER</p>
+                <p class="detail-meta">Dauer 3 Std. 50 Min.</p>
+                <p class="detail-meta">Economy</p>
+              </div>
+            </article>
+
+            <div class="connection">
+              <span class="clock" aria-hidden="true">◷</span>
+              <strong>Umstieg in Abu Dhabi · 2 Std.</strong>
+            </div>
+
+            <article class="leg air" aria-label="Flug von Abu Dhabi nach München">
+              <div class="route">
+                <div class="stop origin">
+                  <div class="time-column"><time class="time" datetime="2026-12-14T02:25">02:25</time></div>
+                  <div class="place">
+                    <h3>Abu Dhabi</h3>
+                    <p>Zayed International Airport (AUH)</p>
+                    <small>Terminal A</small>
+                  </div>
                 </div>
-                <p>Delhi nach Abu Dhabi</p>
-                <p><small>Boeing 777-300ER</small></p>
+                <div class="stop">
+                  <div class="time-column"><time class="time" datetime="2026-12-14T06:00">06:00</time></div>
+                  <div class="place">
+                    <h3>München</h3>
+                    <p>Flughafen München (MUC)</p>
+                    <small>Terminal 1</small>
+                  </div>
+                </div>
               </div>
-            </li>
-            <li class="event">
-              <div class="time"><strong>00:25</strong></div>
-              <div class="detail">
-                <p><span class="meta">AUH</span> <small>Terminal A</small></p>
-              </div>
-            </li>
-            <li class="span ground">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">Am Flughafen · 2h</div>
-                <p>Umstieg in Abu Dhabi</p>
-              </div>
-            </li>
-            <li class="event">
-              <div class="time bold"><strong>02:25</strong></div>
-              <div class="detail">
-                <p><span class="meta">AUH</span> <small>Terminal A</small></p>
-              </div>
-            </li>
-            <li class="span air">
-              <div class="time"></div>
-              <div class="detail">
-                <div class="tag">
+              <div class="leg-details">
+                <p class="service">
                   <a href="https://www.flightaware.com/live/flight/ETD125" target="_blank" rel="noopener noreferrer"
-                    >✈️ EY 125 <html-include src="external-link.html"></html-include
+                    >✈️ EY 125 · Etihad <html-include src="external-link.html"></html-include
                   ></a>
-                  · 6h 35m
-                </div>
-                <p>Abu Dhabi nach München</p>
-                <p><small>Boeing 787-9</small></p>
+                </p>
+                <p class="detail-meta">Boeing 787-9</p>
+                <p class="detail-meta">Dauer 6 Std. 35 Min.</p>
+                <p class="detail-meta">Economy</p>
               </div>
-            </li>
-            <li class="event">
-              <div class="time"><strong>06:00</strong></div>
-              <div class="detail">
-                <p><span class="meta">MUC</span> <small>Terminal 1</small></p>
-              </div>
-            </li>
-          </ol>
+            </article>
+          </div>
         </section>
       </div>
       <footer>

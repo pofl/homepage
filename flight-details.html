@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flight details</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #111827;
+        --muted: #64748b;
+        --line: #e5e7eb;
+        --card: #f3f4f6;
+        --blue: #4088e8;
+        --etihad: #6f5a35;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #eef1f4;
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .modal-body {
+        width: 960px;
+        height: 461px;
+        margin: 270px 181px;
+        padding: 16px 24px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        scrollbar-gutter: stable;
+      }
+
+      .modal-body::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .modal-body::-webkit-scrollbar-thumb {
+        background: #2e47554d;
+        border-radius: 20px;
+      }
+
+      .modal-body::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .flight {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+      }
+
+      .route {
+        padding-right: 16px;
+      }
+
+      .stop {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        min-height: 98px;
+      }
+
+      .stop + .stop {
+        margin-top: 10px;
+      }
+
+      .time-column {
+        position: relative;
+        padding-right: 16px;
+      }
+
+      .time {
+        display: block;
+        padding-top: 0;
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .time-column::after {
+        content: '';
+        position: absolute;
+        left: 35.5px;
+        top: 42px;
+        bottom: -16px;
+        width: 1px;
+        background: #cbd2d8;
+      }
+
+      .stop:last-child .time-column::after {
+        display: none;
+      }
+
+      .time-column.with-dot::before {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        left: 32px;
+        top: 39px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+
+      .place {
+        min-width: 0;
+      }
+
+      .place h2 {
+        margin: 0 0 2px;
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 700;
+      }
+
+      .airport,
+      .terminal {
+        display: block;
+      }
+
+      .airport {
+        margin: 0;
+        line-height: 24px;
+      }
+
+      .terminal {
+        margin-top: 2px;
+        color: #5e6674;
+        font-size: 15px;
+        line-height: 20px;
+      }
+
+      .details {
+        min-width: 0;
+      }
+
+      .detail-list {
+        display: grid;
+        gap: 6px;
+      }
+
+      .detail-row {
+        display: flex;
+        align-items: center;
+        min-height: 24px;
+        line-height: 20px;
+      }
+
+      .detail-row.icon {
+        gap: 8px;
+      }
+
+      .detail-row a {
+        color: #1677cc;
+        text-decoration: none;
+      }
+
+      .detail-row a:hover {
+        text-decoration: underline;
+      }
+
+      .icon-box {
+        width: 16px;
+        height: 16px;
+        display: inline-grid;
+        flex: 0 0 16px;
+        place-items: center;
+      }
+
+      .icon-box svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .airline {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 6px;
+      }
+
+      .tailfin {
+        width: 18px;
+        height: 18px;
+        display: inline-grid;
+        place-items: center;
+        color: #a9894f;
+        font-size: 14px;
+        line-height: 1;
+        font-weight: 700;
+        transform: rotate(-10deg);
+      }
+
+      .connection {
+        margin: 24px 0;
+      }
+
+      .connection hr,
+      .miles hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .connection p {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 72px;
+        margin: 0;
+        padding: 0;
+        font-size: 18px;
+      }
+
+      .connection svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .miles {
+        margin-top: 24px;
+      }
+
+      .miles-alert {
+        margin-top: 24px;
+        padding: 12px 16px;
+        background: #eff6ff;
+        color: #234b70;
+        font-size: 15px;
+        line-height: 20px;
+      }
+
+      @media (max-width: 1007px) {
+        .modal-body {
+          width: calc(100vw - 32px);
+          height: min(461px, calc(100vh - 32px));
+          margin: 16px;
+          padding-inline: 20px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .modal-body {
+          width: 100%;
+          height: 100vh;
+          margin: 0;
+          padding: 16px;
+        }
+
+        .flight {
+          grid-template-columns: 1fr;
+          row-gap: 16px;
+        }
+
+        .route {
+          padding-right: 0;
+        }
+
+        .details {
+          margin-top: 4px;
+        }
+
+        .connection {
+          margin-block: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="modal-body" aria-label="Flight details">
+      <article class="flight">
+        <div class="route" aria-label="First flight route">
+          <div class="stop">
+            <div class="time-column with-dot">
+              <time class="time">22:05</time>
+            </div>
+            <div class="place">
+              <h2>New Delhi</h2>
+              <span class="airport">Indira Gandhi Airport (DEL)</span>
+              <span class="terminal">Terminal 3</span>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="time-column">
+              <time class="time">00:25</time>
+            </div>
+            <div class="place">
+              <h2>Abu Dhabi</h2>
+              <span class="airport">Zayed International Airport (AUH)</span>
+              <span class="terminal">Terminal A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="details">
+          <div class="detail-list">
+            <div class="detail-row airline">
+              <span class="tailfin" aria-hidden="true">◆</span>
+              <span>EY 217 Etihad</span>
+            </div>
+            <div class="detail-row icon">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.5 16.5 13 13V7.2l2-1.7V3l-3 1-3-1v2.5l2 1.7V13l-7.5 3.5V18l7.5-1.5V21l-2 1v1l4-1 4 1v-1l-2-1v-4.5l7.5 1.5Z"
+                  />
+                </svg>
+              </span>
+              <a href="https://www.etihad.com/en-de/plan/fly-with-etihad/our-fleet" target="_blank" rel="noopener"
+                >Boeing 777-300ER</a
+              >
+            </div>
+            <div class="detail-row icon">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.5 2" />
+                </svg>
+              </span>
+              <span>Duration 3 hrs 50 mins</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="connection">
+        <hr />
+        <p>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+          </svg>
+          <span>Connection: 2 hours</span>
+        </p>
+        <hr />
+      </div>
+
+      <article class="flight">
+        <div class="route" aria-label="Second flight route">
+          <div class="stop">
+            <div class="time-column with-dot">
+              <time class="time">02:25</time>
+            </div>
+            <div class="place">
+              <h2>Abu Dhabi</h2>
+              <span class="airport">Zayed International Airport (AUH)</span>
+              <span class="terminal">Terminal A</span>
+            </div>
+          </div>
+          <div class="stop">
+            <div class="time-column">
+              <time class="time">06:00</time>
+            </div>
+            <div class="place">
+              <h2>Munich</h2>
+              <span class="airport">Franz Josef Strauss Airport (MUC)</span>
+              <span class="terminal">Terminal 1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="details">
+          <div class="detail-list">
+            <div class="detail-row airline">
+              <span class="tailfin" aria-hidden="true">◆</span>
+              <span>EY 125 Etihad</span>
+            </div>
+            <div class="detail-row icon">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.5 16.5 13 13V7.2l2-1.7V3l-3 1-3-1v2.5l2 1.7V13l-7.5 3.5V18l7.5-1.5V21l-2 1v1l4-1 4 1v-1l-2-1v-4.5l7.5 1.5Z"
+                  />
+                </svg>
+              </span>
+              <a href="https://www.etihad.com/en-de/plan/fly-with-etihad/our-fleet" target="_blank" rel="noopener"
+                >Boeing 787-9</a
+              >
+            </div>
+            <div class="detail-row icon">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.5 2" />
+                </svg>
+              </span>
+              <span>Duration 6 hrs 35 mins</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="miles">
+        <hr />
+        <div class="miles-alert">You'll earn 1401 Etihad Guest Miles</div>
+      </div>
+    </main>
+  </body>
+</html>
