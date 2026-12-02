@@ -60,9 +60,6 @@
           color: var(--onground);
         }
       }
-      .leg {
-        --mode-color: var(--flight);
-      }
       .section-heading {
         display: flex;
         justify-content: space-between;
@@ -70,9 +67,6 @@
       .connection {
         display: flex;
         flex-wrap: wrap;
-      }
-      .wait {
-        --mode-color: var(--onground);
       }
 
       @scope (.journey) {
@@ -174,12 +168,14 @@
               font-size: 14px;
             }
           }
+          p + p {
+            margin-top: 3px;
+          }
         }
         .service {
-          color: var(--mode-color);
-          font: 700 12px/1.45 var(--mono);
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
+          color: var(--flight);
+          font-weight: 900;
+          font-size: 14px;
           a {
             color: inherit;
             text-decoration: none;
@@ -204,9 +200,6 @@
           font-size: 15px;
           @container (max-width: 640px) {
             flex-wrap: wrap;
-          }
-          small {
-            color: var(--muted);
           }
         }
         .clock {
@@ -259,9 +252,9 @@
             </div>
           </div>
           <div class="leg-details">
-            <p class="service">🚄 RE3 · Zug 74012</p>
+            <p class="service">🚄 RE3</p>
+            <p>Zug 74012</p>
             <p>Dauer 1 Std. 37 Min.</p>
-            <p>Chemnitz Hbf → Hof Hbf</p>
           </div>
         </article>
 
@@ -301,9 +294,9 @@
             </div>
           </div>
           <div class="leg-details">
-            <p class="service">🚄 RE2 · Zug 4863</p>
+            <p class="service">🚄 RE2</p>
+            <p>Zug 4863</p>
             <p>Dauer 3 Std. 36 Min.</p>
-            <p>Hof Hbf → München Hbf</p>
           </div>
         </article>
 
@@ -321,7 +314,6 @@
             <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
           </svg>
           <strong>In München · 4 Std. 44 Min.</strong>
-          <small>Transfer zum Flughafen</small>
         </div>
 
         <article class="leg air" aria-label="Flug von München nach Abu Dhabi">
