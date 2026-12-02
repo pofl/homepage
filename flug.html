@@ -11,8 +11,7 @@
         --muted: #64736d;
         --line: #c9d1c5;
         --onground: #c35b3e;
-        --inflight: #3f3c96;
-        --rail: #486b58;
+        --flight: #486b58;
         --mono: 'Courier New', monospace;
       }
       body {
@@ -67,6 +66,9 @@
           text-decoration: underline;
         }
       }
+      :is(.leg) {
+        --mode-color: var(--flight);
+      }
       .section-heading {
         display: flex;
         justify-content: space-between;
@@ -74,14 +76,6 @@
       .connection {
         display: flex;
         flex-wrap: wrap;
-      }
-      .air,
-      .flight {
-        --mode-color: var(--inflight);
-      }
-      .rail,
-      .train {
-        --mode-color: var(--rail);
       }
       .wait {
         --mode-color: var(--onground);
@@ -236,7 +230,7 @@
           <h2 id="outbound">Hinreise</h2>
           <div class="summary">9.11. – 10.11.<br />Chemnitz → VNS</div>
         </div>
-        <article class="leg rail" aria-label="Zug von Chemnitz nach Hof">
+        <article class="leg" aria-label="Zug von Chemnitz nach Hof">
           <div class="route">
             <div class="stop">
               <time datetime="2026-11-09T10:54">10:54</time>
@@ -278,7 +272,7 @@
           <strong>Umstieg in Hof · 9 Min.</strong>
         </div>
 
-        <article class="leg rail" aria-label="Zug von Hof nach München">
+        <article class="leg" aria-label="Zug von Hof nach München">
           <div class="route">
             <div class="stop">
               <time datetime="2026-11-09T12:40">12:40</time>
