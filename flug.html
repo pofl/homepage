@@ -51,8 +51,7 @@
       :is(.eyebrow, .meta, .summary) {
         font: 700 11px/1.4 var(--mono);
       }
-      :is(.eyebrow, .meta, .summary),
-      .stop time {
+      :is(.eyebrow, .meta, .summary) {
         letter-spacing: 0.1em;
       }
       :is(.eyebrow, .meta, .summary, .service) {
@@ -151,13 +150,15 @@
         }
         .stop time {
           padding-inline-end: 20px;
-          font: 700 22px/32px var(--mono);
+          font-weight: 900;
+          font-size: 22px;
           text-align: center;
         }
         .place {
           h3 {
             margin: 0 0 2px;
-            font: normal 24px/1.25 sans-serif;
+            font-weight: 900;
+            font-size: 22px;
           }
           p {
             margin: 0;
