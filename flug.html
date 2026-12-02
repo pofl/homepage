@@ -47,33 +47,6 @@
         h1 span {
           color: var(--onground);
         }
-        .intro {
-          align-items: end;
-          gap: 30px;
-          @media (max-width: 480px) {
-            flex-direction: column;
-            align-items: start;
-          }
-        }
-        .legend {
-          gap: 18px;
-          margin-top: 24px;
-          span::before {
-            content: '';
-            display: inline-block;
-            vertical-align: middle;
-            margin-inline-end: 7px;
-            inline-size: 18px;
-            block-size: 4px;
-            background: var(--mode-color);
-          }
-          .point::before {
-            inline-size: 9px;
-            block-size: 9px;
-            border-radius: 50%;
-            background: var(--ink);
-          }
-        }
       }
       :is(.eyebrow, .meta, .summary) {
         font: 700 11px/1.4 var(--mono);
@@ -95,12 +68,10 @@
           text-decoration: underline;
         }
       }
-      .intro,
       .section-heading {
         display: flex;
         justify-content: space-between;
       }
-      .legend,
       .connection {
         display: flex;
         flex-wrap: wrap;
@@ -267,15 +238,6 @@
           <a href="index.html">Home</a> · <a href="markdown?url=2026-11-MUC-DEL.md">MD Render</a>
         </div>
         <h1>München<br />nach Indien<span>.</span></h1>
-        <div class="intro">
-          <div class="legend meta" aria-label="Legende des Reiseverlaufs">
-            <span class="point">Ereignis</span>
-            <span class="flight">Im Flug</span>
-            <span class="wait">Am Flughafen</span>
-            <span class="train">Im Zug</span>
-          </div>
-          <div class="meta">9.11. — 14.12. 2026</div>
-        </div>
       </header>
 
       <section class="journey" aria-labelledby="outbound">
