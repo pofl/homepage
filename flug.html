@@ -35,7 +35,7 @@
       @scope (header) {
         :scope {
           border-bottom: 1px solid;
-          padding-bottom: 32px;
+          margin-bottom: 32px;
         }
         h1 {
           font:
@@ -87,9 +87,6 @@
         --mode-color: var(--onground);
       }
 
-      .journey + .journey {
-        margin-top: 56px;
-      }
       @scope (.journey) {
         :scope {
           container-type: inline-size;
@@ -135,7 +132,7 @@
         .route::before {
           content: '';
           position: absolute;
-          inset-inline-start: calc(3rem - 0.5px);
+          inset-inline-start: calc(2.34rem);
           inset-block: 38px 102px;
           inline-size: 1px;
           background: var(--line);
@@ -178,7 +175,7 @@
             margin-inline-start: 6rem;
           }
           p {
-            margin: 0 0 7px;
+            margin: 0;
             line-height: 1.45;
             &:not(.service) {
               color: var(--muted);
@@ -479,7 +476,6 @@
             </p>
             <p>Boeing 777-300ER</p>
             <p>Dauer 3 Std. 50 Min.</p>
-            <p>Economy</p>
           </div>
         </article>
 
@@ -526,7 +522,6 @@
             </p>
             <p>Boeing 787-9</p>
             <p>Dauer 6 Std. 35 Min.</p>
-            <p>Economy</p>
           </div>
         </article>
       </section>
