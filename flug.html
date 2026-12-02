@@ -4,23 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>München nach Indien · Reiseplan</title>
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
     <script type="module" src="https://unpkg.com/html-include-element@0.3.0"></script>
     <style>
+      @import url('https://fonts.bunny.net/css2?family=Gloock:wght@400&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
       :root {
         --ink: #172d2c;
         --muted: #64736d;
         --line: #c9d1c5;
         --onground: #c35b3e;
         --flight: #486b58;
-        --mono: 'Courier New', monospace;
+        --sans: 'Inter', sans-serif;
+        --serif: 'Gloock', serif;
       }
       body {
         margin: 0;
         background: #f5f2e9;
         color: var(--ink);
-        font:
-          16px/1.5 Georgia,
-          serif;
+        font-family: var(--sans);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.5;
+        font-size-adjust: from-font;
       }
       main {
         box-sizing: border-box;
@@ -38,7 +44,7 @@
         }
         .eyebrow {
           color: var(--muted);
-          font: 700 11px/1.4 var(--mono);
+          font: 700 11px/1.4 var(--sans);
           letter-spacing: 0.1em;
           text-transform: uppercase;
           a {
@@ -50,9 +56,7 @@
           }
         }
         h1 {
-          font:
-            normal clamp(42px, 7vw, 82px)/0.96 Georgia,
-            serif;
+          font: 400 clamp(42px, 7vw, 82px)/0.96 var(--serif);
           letter-spacing: -0.05em;
           margin: 24px 0;
         }
@@ -73,7 +77,7 @@
         :scope {
           container-type: inline-size;
           padding-top: 36px;
-          font-family: sans-serif;
+          font-family: var(--sans);
         }
         .section-heading {
           align-items: baseline;
@@ -83,9 +87,7 @@
           margin-bottom: 8px;
         }
         h2 {
-          font:
-            normal 30px/1 Georgia,
-            serif;
+          font: 400 30px/1 var(--serif);
           margin: 0;
         }
         .leg {
@@ -126,15 +128,15 @@
         }
         .stop time {
           padding-inline-end: 20px;
-          font-weight: 900;
-          font-size: 22px;
+          font-weight: 700;
+          font-size: 18px;
           text-align: center;
         }
         .place {
           h3 {
             margin: 0 0 2px;
-            font-weight: 900;
-            font-size: 22px;
+            font-weight: 700;
+            font-size: 18px;
           }
           p {
             margin: 0;
@@ -167,7 +169,7 @@
         }
         .service {
           color: var(--flight);
-          font-weight: 900;
+          font-weight: 700;
           font-size: 14px;
           a {
             color: inherit;
@@ -191,6 +193,9 @@
           border-block: 1px solid var(--line);
           color: var(--onground);
           font-size: 15px;
+          strong {
+            font-weight: 600;
+          }
           @container (max-width: 640px) {
             flex-wrap: wrap;
           }
