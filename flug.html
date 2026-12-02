@@ -162,14 +162,11 @@
             padding-inline-end: 0;
           }
         }
-        .route::before,
-        .stop time::before {
+        .route::before {
           content: '';
           position: absolute;
-        }
-        .route::before {
           inset-inline-start: calc(3rem - 0.5px);
-          inset-block: 43px 92px;
+          inset-block: 38px 102px;
           inline-size: 1px;
           background: var(--line);
         }
@@ -185,17 +182,6 @@
           padding-inline-end: 20px;
           font: 700 22px/32px var(--mono);
           text-align: center;
-          &::before {
-            inset-inline-start: calc(50% - 4px);
-            inset-block-start: -4px;
-            inline-size: 8px;
-            block-size: 8px;
-            border-radius: 50%;
-            background: var(--mode-color);
-          }
-        }
-        .stop:first-child time::before {
-          inset-block-start: 39px;
         }
         .place {
           h3 {
