@@ -7,321 +7,265 @@
     <script type="module" src="https://unpkg.com/html-include-element@0.3.0"></script>
     <style>
       :root {
-        color-scheme: light;
         --ink: #172d2c;
         --muted: #64736d;
-        --paper: #f5f2e9;
         --line: #c9d1c5;
         --onground: #c35b3e;
         --inflight: #3f3c96;
         --rail: #486b58;
-      }
-      * {
-        box-sizing: border-box;
+        --mono: 'Courier New', monospace;
       }
       body {
         margin: 0;
-        background: var(--paper);
+        background: #f5f2e9;
         color: var(--ink);
         font:
           16px/1.5 Georgia,
           serif;
       }
       main {
+        box-sizing: border-box;
         max-width: 1200px;
         margin: auto;
         padding: 48px 32px 72px;
-        @media (max-width: 760px) {
+      }
+      header {
+        border-bottom: 1px solid;
+        padding-bottom: 32px;
+      }
+      h1 {
+        font:
+          normal clamp(42px, 7vw, 82px)/0.96 Georgia,
+          serif;
+        letter-spacing: -0.05em;
+        margin: 24px 0;
+      }
+      :is(.eyebrow, .meta, .summary) {
+        font: 700 11px/1.4 var(--mono);
+      }
+      :is(.eyebrow, .meta, .summary),
+      .stop time {
+        letter-spacing: 0.1em;
+      }
+      :is(.eyebrow, .meta, .summary, .service) {
+        text-transform: uppercase;
+      }
+      :is(.eyebrow, .meta, .summary, small, footer) {
+        color: var(--muted);
+      }
+      :is(.eyebrow, .service) a {
+        color: inherit;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+      .intro,
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+      }
+      .intro {
+        align-items: end;
+        gap: 30px;
+      }
+      .legend,
+      .connection {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .legend {
+        gap: 18px;
+        margin-top: 24px;
+      }
+      .legend span::before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        margin-inline-end: 7px;
+        inline-size: 18px;
+        block-size: 4px;
+        background: var(--mode-color);
+      }
+      .legend .point::before {
+        inline-size: 9px;
+        block-size: 9px;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+      .air,
+      .flight {
+        --mode-color: var(--inflight);
+      }
+      .rail,
+      .train {
+        --mode-color: var(--rail);
+      }
+      .wait {
+        --mode-color: var(--onground);
+      }
+
+      .journey {
+        container-type: inline-size;
+        padding-top: 36px;
+        font-family: sans-serif;
+      }
+      .journey + .journey {
+        margin-top: 56px;
+      }
+      .section-heading {
+        align-items: baseline;
+        gap: 16px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+        margin-bottom: 8px;
+      }
+      h2 {
+        font:
+          normal 30px/1 Georgia,
+          serif;
+        margin: 0;
+      }
+      .summary {
+        text-align: end;
+      }
+      .leg {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+        gap: clamp(32px, 6cqi, 64px);
+        padding-block: 24px;
+      }
+      .route,
+      .stop time {
+        position: relative;
+      }
+      .route {
+        padding-inline-end: 16px;
+      }
+      .route::before,
+      .stop time::before {
+        content: '';
+        position: absolute;
+      }
+      .route::before {
+        inset-inline-start: calc(3rem - 0.5px);
+        inset-block: 43px 92px;
+        inline-size: 1px;
+        background: var(--line);
+      }
+      .stop {
+        display: grid;
+        grid-template-columns: 6rem minmax(0, 1fr);
+        min-block-size: 92px;
+      }
+      .stop + .stop {
+        margin-top: 12px;
+      }
+      .stop time::before {
+        inset-inline-start: calc(50% - 4px);
+        inset-block-start: -4px;
+        inline-size: 8px;
+        block-size: 8px;
+        border-radius: 50%;
+        background: var(--mode-color);
+      }
+      .stop:first-child time::before {
+        inset-block-start: 39px;
+      }
+      .stop time {
+        padding-inline-end: 20px;
+        font: 700 22px/32px var(--mono);
+        text-align: center;
+      }
+      .place h3 {
+        margin: 0 0 2px;
+        font: normal 24px/1.25 sans-serif;
+      }
+      .place p,
+      .leg-details p {
+        margin: 0;
+        line-height: 1.45;
+      }
+      .place p,
+      .connection {
+        font-size: 15px;
+      }
+      .place small {
+        display: block;
+        margin-top: 3px;
+        font-size: 13px;
+      }
+      .leg-details {
+        padding-top: 2px;
+      }
+      .leg-details p {
+        margin-bottom: 7px;
+      }
+      .service {
+        color: var(--mode-color);
+        font: 700 12px/1.45 var(--mono);
+        letter-spacing: 0.08em;
+      }
+      .service html-include {
+        display: inline-block;
+        inline-size: 0.8em;
+        block-size: 0.8em;
+        margin-inline-start: 0.35em;
+        vertical-align: -0.05em;
+      }
+      .leg-details p:not(.service) {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      h1 span,
+      .connection {
+        color: var(--onground);
+      }
+      .connection {
+        align-items: center;
+        gap: 10px;
+        padding: 16px 4px;
+        border-block: 1px solid var(--line);
+      }
+      .clock {
+        display: grid;
+        place-items: center;
+        flex: none;
+        box-sizing: border-box;
+        inline-size: 1.4rem;
+        block-size: 1.4rem;
+        border: 1px solid;
+        border-radius: 50%;
+        font: 700 12px/1 var(--mono);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 48px;
+        padding-top: 18px;
+        font-size: 13px;
+      }
+
+      @media (max-width: 760px) {
+        main {
           padding: 32px 20px 48px;
         }
       }
-      @scope (main) {
-        .eyebrow,
-        .meta,
-        .time,
-        .summary {
-          font:
-            700 11px/1.4 'Courier New',
-            monospace;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-        }
-        .eyebrow,
-        .meta,
-        .summary {
-          color: var(--muted);
-        }
-      }
-      @scope (header) {
-        :scope {
-          border-bottom: 1px solid var(--ink);
-          padding-bottom: 32px;
-        }
-        .eyebrow a {
-          color: inherit;
-          text-decoration: none;
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-        h1 {
-          font-size: clamp(42px, 7vw, 82px);
-          line-height: 0.96;
-          letter-spacing: -0.05em;
-          font-weight: normal;
-          margin: 24px 0;
-        }
-        h1 span {
-          color: var(--onground);
-        }
-        p {
-          margin: 0;
-          max-width: 600px;
-        }
+      @media (max-width: 480px) {
         .intro {
-          display: flex;
-          justify-content: space-between;
-          gap: 30px;
-          align-items: end;
-          @media (max-width: 480px) {
-            flex-direction: column;
-            align-items: start;
-          }
-        }
-        .legend {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 18px;
-          margin-top: 24px;
-        }
-        .legend span::before {
-          content: '';
-          display: inline-block;
-          vertical-align: middle;
-          margin-right: 7px;
-        }
-        .legend .point::before {
-          width: 9px;
-          height: 9px;
-          border-radius: 50%;
-          background: var(--ink);
-        }
-        .legend .flight::before {
-          width: 18px;
-          height: 4px;
-          background: var(--inflight);
-        }
-        .legend .wait::before {
-          width: 18px;
-          height: 4px;
-          background: var(--onground);
-        }
-        .legend .train::before {
-          width: 18px;
-          height: 4px;
-          background: var(--rail);
+          flex-direction: column;
+          align-items: start;
         }
       }
-      @scope (.journeys) {
-        :scope {
-          display: grid;
-          gap: 56px;
-          font-family: sans-serif;
-        }
-        .journey {
-          container: journey / inline-size;
-          padding-top: 36px;
-        }
-        .section-heading {
-          display: flex;
-          justify-content: space-between;
-          gap: 16px;
-          align-items: baseline;
-          border-bottom: 1px solid var(--line);
-          padding-bottom: 16px;
-        }
-        h2 {
-          font-family: Georgia, serif;
-          font-size: 30px;
-          line-height: 1;
-          font-weight: normal;
-          margin: 0;
-        }
-        .summary {
-          text-align: right;
-        }
-        .legs {
-          padding-top: 8px;
-        }
+      @container (max-width: 640px) {
         .leg {
-          display: grid;
-          grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
-          gap: clamp(32px, 6cqi, 64px);
-          padding-block: 24px;
+          grid-template-columns: 1fr;
+          gap: 16px;
         }
         .route {
-          position: relative;
-          padding-inline-end: 16px;
-        }
-        .route::before {
-          content: '';
-          position: absolute;
-          inset-inline-start: calc(3rem - 0.5px);
-          inset-block-start: 43px;
-          inset-block-end: 92px;
-          inline-size: 1px;
-          background: var(--line);
-        }
-        .stop {
-          display: grid;
-          grid-template-columns: 6rem minmax(0, 1fr);
-          min-block-size: 92px;
-        }
-        .stop + .stop {
-          margin-top: 12px;
-        }
-        .time-column {
-          position: relative;
-          padding-inline-end: 20px;
-        }
-        .origin .time-column::before {
-          content: '';
-          position: absolute;
-          z-index: 1;
-          inset-inline-start: calc(50% - 4px);
-          inset-block-start: 39px;
-          inline-size: 8px;
-          block-size: 8px;
-          border-radius: 50%;
-          background: var(--mode-color);
-        }
-        .stop:not(.origin) .time-column::before {
-          content: '';
-          position: absolute;
-          z-index: 1;
-          inset-inline-start: calc(50% - 4px);
-          inset-block-start: -4px;
-          inline-size: 8px;
-          block-size: 8px;
-          border-radius: 50%;
-          background: var(--mode-color);
-        }
-        .time {
-          display: block;
-          color: var(--ink);
-          font:
-            700 22px/32px 'Courier New',
-            monospace;
-          text-align: center;
-        }
-        .place {
-          min-inline-size: 0;
-        }
-        .place h3 {
-          margin: 0 0 2px;
-          font-size: 24px;
-          font-weight: normal;
-          line-height: 1.25;
-        }
-        .place p {
-          margin: 0;
-          font-size: 15px;
-          line-height: 1.45;
-        }
-        .place small {
-          display: block;
-          margin-top: 3px;
-          color: var(--muted);
-          font-size: 13px;
+          padding-inline-end: 0;
         }
         .leg-details {
-          min-inline-size: 0;
-          padding-top: 2px;
-        }
-        .leg-details p {
-          margin: 0 0 7px;
-          line-height: 1.45;
-        }
-        .service {
-          color: var(--mode-color);
-          font:
-            700 12px/1.5 'Courier New',
-            monospace;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-        .service a {
-          color: inherit;
-          text-decoration: none;
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-        .service html-include {
-          display: inline-block;
-          width: 0.8em;
-          height: 0.8em;
-          margin-inline-start: 0.35em;
-          vertical-align: -0.05em;
-        }
-        .detail-meta {
-          color: var(--muted);
-          font-size: 14px;
-        }
-        .air {
-          --mode-color: var(--inflight);
-        }
-        .rail {
-          --mode-color: var(--rail);
-        }
-        .connection {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          margin: 0;
-          padding: 16px 4px;
-          border-block: 1px solid var(--line);
-          color: var(--onground);
-          font-size: 15px;
-        }
-        .connection .clock {
-          display: inline-grid;
-          flex: 0 0 1.4rem;
-          place-content: center;
-          inline-size: 1.4rem;
-          block-size: 1.4rem;
-          border: 1px solid currentColor;
-          border-radius: 50%;
-          font:
-            700 12px/1 'Courier New',
-            monospace;
-        }
-        .connection small {
-          color: var(--muted);
-        }
-        @container journey (max-width: 640px) {
-          .leg {
-            grid-template-columns: 1fr;
-            gap: 16px;
-          }
-          .route {
-            padding-inline-end: 0;
-          }
-          .leg-details {
-            margin-inline-start: 6rem;
-          }
-          .connection {
-            flex-wrap: wrap;
-          }
-        }
-      }
-      @scope (footer) {
-        :scope {
-          border-top: 1px solid var(--line);
-          margin-top: 48px;
-          padding-top: 18px;
-          color: var(--muted);
-          font-size: 13px;
+          margin-inline-start: 6rem;
         }
       }
     </style>
@@ -332,9 +276,7 @@
         <div class="eyebrow">
           <a href="index.html">Home</a> · <a href="markdown?url=2026-11-MUC-DEL.md">MD Render</a>
         </div>
-        <div>
-          <h1>München<br />nach Indien<span>.</span></h1>
-        </div>
+        <h1>München<br />nach Indien<span>.</span></h1>
         <div class="intro">
           <div class="legend meta" aria-label="Legende des Reiseverlaufs">
             <span class="point">Ereignis</span>
@@ -346,253 +288,247 @@
         </div>
       </header>
 
-      <div class="journeys">
-        <section class="journey" aria-labelledby="outbound">
-          <div class="section-heading">
-            <h2 id="outbound">Hinreise</h2>
-            <div class="summary">9.11. – 10.11.<br />Chemnitz → VNS</div>
+      <section class="journey" aria-labelledby="outbound">
+        <div class="section-heading">
+          <h2 id="outbound">Hinreise</h2>
+          <div class="summary">9.11. – 10.11.<br />Chemnitz → VNS</div>
+        </div>
+        <article class="leg rail" aria-label="Zug von Chemnitz nach Hof">
+          <div class="route">
+            <div class="stop">
+              <time datetime="2026-11-09T10:54">10:54</time>
+              <div class="place">
+                <h3>Chemnitz Hbf</h3>
+                <p>Regionalbahn nach Hof</p>
+                <small>Gleis 10</small>
+              </div>
+            </div>
+            <div class="stop">
+              <time datetime="2026-11-09T12:31">12:31</time>
+              <div class="place">
+                <h3>Hof Hbf</h3>
+                <p>Ankunft</p>
+                <small>Gleis 4b</small>
+              </div>
+            </div>
           </div>
-          <div class="legs">
-            <article class="leg rail" aria-label="Zug von Chemnitz nach Hof">
-              <div class="route">
-                <div class="stop origin">
-                  <div class="time-column"><time class="time" datetime="2026-11-09T10:54">10:54</time></div>
-                  <div class="place">
-                    <h3>Chemnitz Hbf</h3>
-                    <p>Regionalbahn nach Hof</p>
-                    <small>Gleis 10</small>
-                  </div>
-                </div>
-                <div class="stop">
-                  <div class="time-column"><time class="time" datetime="2026-11-09T12:31">12:31</time></div>
-                  <div class="place">
-                    <h3>Hof Hbf</h3>
-                    <p>Ankunft</p>
-                    <small>Gleis 4b</small>
-                  </div>
-                </div>
-              </div>
-              <div class="leg-details">
-                <p class="service">🚄 RE3 · Zug 74012</p>
-                <p class="detail-meta">Dauer 1 Std. 37 Min.</p>
-                <p class="detail-meta">Chemnitz Hbf → Hof Hbf</p>
-              </div>
-            </article>
-
-            <div class="connection">
-              <span class="clock" aria-hidden="true">◷</span>
-              <strong>Umstieg in Hof · 9 Min.</strong>
-            </div>
-
-            <article class="leg rail" aria-label="Zug von Hof nach München">
-              <div class="route">
-                <div class="stop origin">
-                  <div class="time-column"><time class="time" datetime="2026-11-09T12:40">12:40</time></div>
-                  <div class="place">
-                    <h3>Hof Hbf</h3>
-                    <p>Regionalexpress nach München</p>
-                    <small>Gleis 6a</small>
-                  </div>
-                </div>
-                <div class="stop">
-                  <div class="time-column"><time class="time" datetime="2026-11-09T16:16">16:16</time></div>
-                  <div class="place">
-                    <h3>München Hbf</h3>
-                    <p>Ankunft</p>
-                    <small>Gleis 29</small>
-                  </div>
-                </div>
-              </div>
-              <div class="leg-details">
-                <p class="service">🚄 RE2 · Zug 4863</p>
-                <p class="detail-meta">Dauer 3 Std. 36 Min.</p>
-                <p class="detail-meta">Hof Hbf → München Hbf</p>
-              </div>
-            </article>
-
-            <div class="connection">
-              <span class="clock" aria-hidden="true">◷</span>
-              <strong>In München · 4 Std. 44 Min.</strong>
-              <small>Transfer zum Flughafen</small>
-            </div>
-
-            <article class="leg air" aria-label="Flug von München nach Abu Dhabi">
-              <div class="route">
-                <div class="stop origin">
-                  <div class="time-column"><time class="time" datetime="2026-11-09T21:00">21:00</time></div>
-                  <div class="place">
-                    <h3>München</h3>
-                    <p>Flughafen München (MUC)</p>
-                    <small>Terminal 1</small>
-                  </div>
-                </div>
-                <div class="stop">
-                  <div class="time-column"><time class="time" datetime="2026-11-10T06:35">06:35</time></div>
-                  <div class="place">
-                    <h3>Abu Dhabi</h3>
-                    <p>Zayed International Airport (AUH)</p>
-                    <small>Terminal A</small>
-                  </div>
-                </div>
-              </div>
-              <div class="leg-details">
-                <p class="service">
-                  <a href="https://www.flightaware.com/live/flight/ETD128" target="_blank" rel="noopener noreferrer"
-                    >✈️ EY 128 <html-include src="external-link.html"></html-include
-                  ></a>
-                </p>
-                <p class="detail-meta">Boeing 787-9</p>
-                <p class="detail-meta">Dauer 6 Std. 35 Min.</p>
-              </div>
-            </article>
-
-            <div class="connection">
-              <span class="clock" aria-hidden="true">◷</span>
-              <strong>Umstieg in Abu Dhabi · 2 Std. 40 Min.</strong>
-            </div>
-
-            <article class="leg air" aria-label="Flug von Abu Dhabi nach Delhi">
-              <div class="route">
-                <div class="stop origin">
-                  <div class="time-column"><time class="time" datetime="2026-11-10T09:15">09:15</time></div>
-                  <div class="place">
-                    <h3>Abu Dhabi</h3>
-                    <p>Zayed International Airport (AUH)</p>
-                    <small>Terminal A</small>
-                  </div>
-                </div>
-                <div class="stop">
-                  <div class="time-column"><time class="time" datetime="2026-11-10T14:10">14:10</time></div>
-                  <div class="place">
-                    <h3>Delhi</h3>
-                    <p>Indira Gandhi Airport (DEL)</p>
-                    <small>Terminal 3</small>
-                  </div>
-                </div>
-              </div>
-              <div class="leg-details">
-                <p class="service">
-                  <a href="https://www.flightaware.com/live/flight/ETD214" target="_blank" rel="noopener noreferrer"
-                    >✈️ EY 214 <html-include src="external-link.html"></html-include
-                  ></a>
-                </p>
-                <p class="detail-meta">Airbus A321LR</p>
-                <p class="detail-meta">Dauer 3 Std. 25 Min.</p>
-              </div>
-            </article>
-
-            <div class="connection">
-              <span class="clock" aria-hidden="true">◷</span>
-              <strong>Umstieg in Delhi · 4 Std. 10 Min.</strong>
-            </div>
-
-            <article class="leg air" aria-label="Flug von Delhi nach Varanasi">
-              <div class="route">
-                <div class="stop origin">
-                  <div class="time-column"><time class="time" datetime="2026-11-10T18:20">18:20</time></div>
-                  <div class="place">
-                    <h3>Delhi</h3>
-                    <p>Indira Gandhi Airport (DEL)</p>
-                    <small>Terminal 3</small>
-                  </div>
-                </div>
-                <div class="stop">
-                  <div class="time-column"><time class="time" datetime="2026-11-10T19:55">19:55</time></div>
-                  <div class="place">
-                    <h3>Varanasi</h3>
-                    <p>Lal Bahadur Shastri Airport (VNS)</p>
-                    <small>Ankunft</small>
-                  </div>
-                </div>
-              </div>
-              <div class="leg-details">
-                <p class="service">
-                  <a href="https://www.flightaware.com/live/flight/AIC3312" target="_blank" rel="noopener noreferrer"
-                    >✈️ AI 3312 <html-include src="external-link.html"></html-include
-                  ></a>
-                </p>
-                <p class="detail-meta">Airbus A320neo</p>
-                <p class="detail-meta">Dauer 1 Std. 35 Min.</p>
-              </div>
-            </article>
+          <div class="leg-details">
+            <p class="service">🚄 RE3 · Zug 74012</p>
+            <p>Dauer 1 Std. 37 Min.</p>
+            <p>Chemnitz Hbf → Hof Hbf</p>
           </div>
-        </section>
+        </article>
 
-        <section class="journey" aria-labelledby="return">
-          <div class="section-heading">
-            <h2 id="return">Rückflug</h2>
-            <div class="summary">13.12. – 14.12.<br />DEL → MUC</div>
-          </div>
-          <div class="legs">
-            <article class="leg air" aria-label="Flug von Delhi nach Abu Dhabi">
-              <div class="route">
-                <div class="stop origin">
-                  <div class="time-column"><time class="time" datetime="2026-12-13T22:05">22:05</time></div>
-                  <div class="place">
-                    <h3>Delhi</h3>
-                    <p>Indira Gandhi Airport (DEL)</p>
-                    <small>Terminal 3</small>
-                  </div>
-                </div>
-                <div class="stop">
-                  <div class="time-column"><time class="time" datetime="2026-12-14T00:25">00:25</time></div>
-                  <div class="place">
-                    <h3>Abu Dhabi</h3>
-                    <p>Zayed International Airport (AUH)</p>
-                    <small>Terminal A</small>
-                  </div>
-                </div>
-              </div>
-              <div class="leg-details">
-                <p class="service">
-                  <a href="https://www.flightaware.com/live/flight/ETD217" target="_blank" rel="noopener noreferrer"
-                    >✈️ EY 217 · Etihad <html-include src="external-link.html"></html-include
-                  ></a>
-                </p>
-                <p class="detail-meta">Boeing 777-300ER</p>
-                <p class="detail-meta">Dauer 3 Std. 50 Min.</p>
-                <p class="detail-meta">Economy</p>
-              </div>
-            </article>
+        <div class="connection">
+          <span class="clock" aria-hidden="true">◷</span>
+          <strong>Umstieg in Hof · 9 Min.</strong>
+        </div>
 
-            <div class="connection">
-              <span class="clock" aria-hidden="true">◷</span>
-              <strong>Umstieg in Abu Dhabi · 2 Std.</strong>
+        <article class="leg rail" aria-label="Zug von Hof nach München">
+          <div class="route">
+            <div class="stop">
+              <time datetime="2026-11-09T12:40">12:40</time>
+              <div class="place">
+                <h3>Hof Hbf</h3>
+                <p>Regionalexpress nach München</p>
+                <small>Gleis 6a</small>
+              </div>
             </div>
-
-            <article class="leg air" aria-label="Flug von Abu Dhabi nach München">
-              <div class="route">
-                <div class="stop origin">
-                  <div class="time-column"><time class="time" datetime="2026-12-14T02:25">02:25</time></div>
-                  <div class="place">
-                    <h3>Abu Dhabi</h3>
-                    <p>Zayed International Airport (AUH)</p>
-                    <small>Terminal A</small>
-                  </div>
-                </div>
-                <div class="stop">
-                  <div class="time-column"><time class="time" datetime="2026-12-14T06:00">06:00</time></div>
-                  <div class="place">
-                    <h3>München</h3>
-                    <p>Flughafen München (MUC)</p>
-                    <small>Terminal 1</small>
-                  </div>
-                </div>
+            <div class="stop">
+              <time datetime="2026-11-09T16:16">16:16</time>
+              <div class="place">
+                <h3>München Hbf</h3>
+                <p>Ankunft</p>
+                <small>Gleis 29</small>
               </div>
-              <div class="leg-details">
-                <p class="service">
-                  <a href="https://www.flightaware.com/live/flight/ETD125" target="_blank" rel="noopener noreferrer"
-                    >✈️ EY 125 · Etihad <html-include src="external-link.html"></html-include
-                  ></a>
-                </p>
-                <p class="detail-meta">Boeing 787-9</p>
-                <p class="detail-meta">Dauer 6 Std. 35 Min.</p>
-                <p class="detail-meta">Economy</p>
-              </div>
-            </article>
+            </div>
           </div>
-        </section>
-      </div>
+          <div class="leg-details">
+            <p class="service">🚄 RE2 · Zug 4863</p>
+            <p>Dauer 3 Std. 36 Min.</p>
+            <p>Hof Hbf → München Hbf</p>
+          </div>
+        </article>
+
+        <div class="connection">
+          <span class="clock" aria-hidden="true">◷</span>
+          <strong>In München · 4 Std. 44 Min.</strong>
+          <small>Transfer zum Flughafen</small>
+        </div>
+
+        <article class="leg air" aria-label="Flug von München nach Abu Dhabi">
+          <div class="route">
+            <div class="stop">
+              <time datetime="2026-11-09T21:00">21:00</time>
+              <div class="place">
+                <h3>München</h3>
+                <p>Flughafen München (MUC)</p>
+                <small>Terminal 1</small>
+              </div>
+            </div>
+            <div class="stop">
+              <time datetime="2026-11-10T06:35">06:35</time>
+              <div class="place">
+                <h3>Abu Dhabi</h3>
+                <p>Zayed International Airport (AUH)</p>
+                <small>Terminal A</small>
+              </div>
+            </div>
+          </div>
+          <div class="leg-details">
+            <p class="service">
+              <a href="https://www.flightaware.com/live/flight/ETD128" target="_blank" rel="noopener noreferrer"
+                >✈️ EY 128 <html-include src="external-link.html"></html-include
+              ></a>
+            </p>
+            <p>Boeing 787-9</p>
+            <p>Dauer 6 Std. 35 Min.</p>
+          </div>
+        </article>
+
+        <div class="connection">
+          <span class="clock" aria-hidden="true">◷</span>
+          <strong>Umstieg in Abu Dhabi · 2 Std. 40 Min.</strong>
+        </div>
+
+        <article class="leg air" aria-label="Flug von Abu Dhabi nach Delhi">
+          <div class="route">
+            <div class="stop">
+              <time datetime="2026-11-10T09:15">09:15</time>
+              <div class="place">
+                <h3>Abu Dhabi</h3>
+                <p>Zayed International Airport (AUH)</p>
+                <small>Terminal A</small>
+              </div>
+            </div>
+            <div class="stop">
+              <time datetime="2026-11-10T14:10">14:10</time>
+              <div class="place">
+                <h3>Delhi</h3>
+                <p>Indira Gandhi Airport (DEL)</p>
+                <small>Terminal 3</small>
+              </div>
+            </div>
+          </div>
+          <div class="leg-details">
+            <p class="service">
+              <a href="https://www.flightaware.com/live/flight/ETD214" target="_blank" rel="noopener noreferrer"
+                >✈️ EY 214 <html-include src="external-link.html"></html-include
+              ></a>
+            </p>
+            <p>Airbus A321LR</p>
+            <p>Dauer 3 Std. 25 Min.</p>
+          </div>
+        </article>
+
+        <div class="connection">
+          <span class="clock" aria-hidden="true">◷</span>
+          <strong>Umstieg in Delhi · 4 Std. 10 Min.</strong>
+        </div>
+
+        <article class="leg air" aria-label="Flug von Delhi nach Varanasi">
+          <div class="route">
+            <div class="stop">
+              <time datetime="2026-11-10T18:20">18:20</time>
+              <div class="place">
+                <h3>Delhi</h3>
+                <p>Indira Gandhi Airport (DEL)</p>
+                <small>Terminal 3</small>
+              </div>
+            </div>
+            <div class="stop">
+              <time datetime="2026-11-10T19:55">19:55</time>
+              <div class="place">
+                <h3>Varanasi</h3>
+                <p>Lal Bahadur Shastri Airport (VNS)</p>
+                <small>Ankunft</small>
+              </div>
+            </div>
+          </div>
+          <div class="leg-details">
+            <p class="service">
+              <a href="https://www.flightaware.com/live/flight/AIC3312" target="_blank" rel="noopener noreferrer"
+                >✈️ AI 3312 <html-include src="external-link.html"></html-include
+              ></a>
+            </p>
+            <p>Airbus A320neo</p>
+            <p>Dauer 1 Std. 35 Min.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="journey" aria-labelledby="return">
+        <div class="section-heading">
+          <h2 id="return">Rückflug</h2>
+          <div class="summary">13.12. – 14.12.<br />DEL → MUC</div>
+        </div>
+        <article class="leg air" aria-label="Flug von Delhi nach Abu Dhabi">
+          <div class="route">
+            <div class="stop">
+              <time datetime="2026-12-13T22:05">22:05</time>
+              <div class="place">
+                <h3>Delhi</h3>
+                <p>Indira Gandhi Airport (DEL)</p>
+                <small>Terminal 3</small>
+              </div>
+            </div>
+            <div class="stop">
+              <time datetime="2026-12-14T00:25">00:25</time>
+              <div class="place">
+                <h3>Abu Dhabi</h3>
+                <p>Zayed International Airport (AUH)</p>
+                <small>Terminal A</small>
+              </div>
+            </div>
+          </div>
+          <div class="leg-details">
+            <p class="service">
+              <a href="https://www.flightaware.com/live/flight/ETD217" target="_blank" rel="noopener noreferrer"
+                >✈️ EY 217 · Etihad <html-include src="external-link.html"></html-include
+              ></a>
+            </p>
+            <p>Boeing 777-300ER</p>
+            <p>Dauer 3 Std. 50 Min.</p>
+            <p>Economy</p>
+          </div>
+        </article>
+
+        <div class="connection">
+          <span class="clock" aria-hidden="true">◷</span>
+          <strong>Umstieg in Abu Dhabi · 2 Std.</strong>
+        </div>
+
+        <article class="leg air" aria-label="Flug von Abu Dhabi nach München">
+          <div class="route">
+            <div class="stop">
+              <time datetime="2026-12-14T02:25">02:25</time>
+              <div class="place">
+                <h3>Abu Dhabi</h3>
+                <p>Zayed International Airport (AUH)</p>
+                <small>Terminal A</small>
+              </div>
+            </div>
+            <div class="stop">
+              <time datetime="2026-12-14T06:00">06:00</time>
+              <div class="place">
+                <h3>München</h3>
+                <p>Flughafen München (MUC)</p>
+                <small>Terminal 1</small>
+              </div>
+            </div>
+          </div>
+          <div class="leg-details">
+            <p class="service">
+              <a href="https://www.flightaware.com/live/flight/ETD125" target="_blank" rel="noopener noreferrer"
+                >✈️ EY 125 · Etihad <html-include src="external-link.html"></html-include
+              ></a>
+            </p>
+            <p>Boeing 787-9</p>
+            <p>Dauer 6 Std. 35 Min.</p>
+            <p>Economy</p>
+          </div>
+        </article>
+      </section>
       <footer>
         Alle Zeiten entsprechen der Ortszeit des jeweiligen Flughafens. Die Abstände auf der Zeitleiste stehen nicht im
         Verhältnis zur Dauer.
