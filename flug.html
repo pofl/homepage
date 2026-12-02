@@ -28,6 +28,9 @@
         max-width: 1200px;
         margin: auto;
         padding: 48px 32px 72px;
+        @media (max-width: 760px) {
+          padding: 32px 20px 48px;
+        }
       }
       header {
         border-bottom: 1px solid;
@@ -68,6 +71,10 @@
       .intro {
         align-items: end;
         gap: 30px;
+        @media (max-width: 480px) {
+          flex-direction: column;
+          align-items: start;
+        }
       }
       .legend,
       .connection {
@@ -134,6 +141,10 @@
         grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
         gap: clamp(32px, 6cqi, 64px);
         padding-block: 24px;
+        @container (max-width: 640px) {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
       }
       .route,
       .stop time {
@@ -141,6 +152,9 @@
       }
       .route {
         padding-inline-end: 16px;
+        @container (max-width: 640px) {
+          padding-inline-end: 0;
+        }
       }
       .route::before,
       .stop time::before {
@@ -197,6 +211,9 @@
       }
       .leg-details {
         padding-top: 2px;
+        @container (max-width: 640px) {
+          margin-inline-start: 6rem;
+        }
       }
       .leg-details p {
         margin-bottom: 7px;
@@ -226,6 +243,9 @@
         gap: 10px;
         padding: 16px 4px;
         border-block: 1px solid var(--line);
+        @container (max-width: 640px) {
+          flex-wrap: wrap;
+        }
       }
       .clock {
         display: grid;
@@ -243,30 +263,6 @@
         margin-top: 48px;
         padding-top: 18px;
         font-size: 13px;
-      }
-
-      @media (max-width: 760px) {
-        main {
-          padding: 32px 20px 48px;
-        }
-      }
-      @media (max-width: 480px) {
-        .intro {
-          flex-direction: column;
-          align-items: start;
-        }
-      }
-      @container (max-width: 640px) {
-        .leg {
-          grid-template-columns: 1fr;
-          gap: 16px;
-        }
-        .route {
-          padding-inline-end: 0;
-        }
-        .leg-details {
-          margin-inline-start: 6rem;
-        }
       }
     </style>
   </head>
