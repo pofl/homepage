@@ -36,6 +36,19 @@
           border-bottom: 1px solid;
           margin-bottom: 32px;
         }
+        .eyebrow {
+          color: var(--muted);
+          font: 700 11px/1.4 var(--mono);
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          a {
+            color: inherit;
+            text-decoration: none;
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
         h1 {
           font:
             normal clamp(42px, 7vw, 82px)/0.96 Georgia,
@@ -47,26 +60,7 @@
           color: var(--onground);
         }
       }
-      :is(.eyebrow, .meta, .summary) {
-        font: 700 11px/1.4 var(--mono);
-      }
-      :is(.eyebrow, .meta, .summary) {
-        letter-spacing: 0.1em;
-      }
-      :is(.eyebrow, .meta, .summary, .service) {
-        text-transform: uppercase;
-      }
-      :is(.eyebrow, .meta, .summary, small, footer) {
-        color: var(--muted);
-      }
-      :is(.eyebrow, .service) a {
-        color: inherit;
-        text-decoration: none;
-        &:hover {
-          text-decoration: underline;
-        }
-      }
-      :is(.leg) {
+      .leg {
         --mode-color: var(--flight);
       }
       .section-heading {
@@ -101,7 +95,11 @@
           margin: 0;
         }
         .summary {
+          color: var(--muted);
+          font: 700 11px/1.4 var(--mono);
+          letter-spacing: 0.1em;
           text-align: end;
+          text-transform: uppercase;
         }
         .leg {
           display: grid;
@@ -181,6 +179,14 @@
           color: var(--mode-color);
           font: 700 12px/1.45 var(--mono);
           letter-spacing: 0.08em;
+          text-transform: uppercase;
+          a {
+            color: inherit;
+            text-decoration: none;
+            &:hover {
+              text-decoration: underline;
+            }
+          }
         }
         .service html-include {
           display: inline-block;
@@ -198,6 +204,9 @@
           font-size: 15px;
           @container (max-width: 640px) {
             flex-wrap: wrap;
+          }
+          small {
+            color: var(--muted);
           }
         }
         .clock {
