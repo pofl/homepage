@@ -138,39 +138,27 @@
             font-weight: 700;
             font-size: 18px;
           }
-          p {
-            margin: 0;
-            line-height: 1.45;
-            font-size: 15px;
-          }
-          small {
-            display: block;
-            margin-top: 3px;
-            font-size: 13px;
-            color: var(--muted);
-          }
+        }
+        :where(.place, .leg-details) p {
+          margin: 0;
+          line-height: 1.45;
+          font-size: 14px;
+          color: var(--muted);
+        }
+        :where(.place, .leg-details) p + p {
+          margin-top: 3px;
         }
         .leg-details {
           padding-top: 2px;
           @container (max-width: 640px) {
             margin-inline-start: 6rem;
           }
-          p {
-            margin: 0;
-            line-height: 1.45;
-            &:not(.service) {
-              color: var(--muted);
-              font-size: 14px;
-            }
-          }
-          p + p {
-            margin-top: 3px;
-          }
         }
         .service {
           color: var(--flight);
           font-weight: 700;
           font-size: 14px;
+          line-height: 1.5;
           a {
             color: inherit;
             text-decoration: none;
@@ -236,7 +224,7 @@
               <div class="place">
                 <h3>Delhi</h3>
                 <p>Indira Gandhi Airport (DEL)</p>
-                <small>Terminal 3</small>
+                <p>Terminal 3</p>
               </div>
             </div>
             <div class="stop">
@@ -244,7 +232,7 @@
               <div class="place">
                 <h3>Abu Dhabi</h3>
                 <p>Zayed International Airport (AUH)</p>
-                <small>Terminal A</small>
+                <p>Terminal A</p>
               </div>
             </div>
           </div>
@@ -282,7 +270,7 @@
               <div class="place">
                 <h3>Abu Dhabi</h3>
                 <p>Zayed International Airport (AUH)</p>
-                <small>Terminal A</small>
+                <p>Terminal A</p>
               </div>
             </div>
             <div class="stop">
@@ -290,7 +278,7 @@
               <div class="place">
                 <h3>München</h3>
                 <p>Flughafen München (MUC)</p>
-                <small>Terminal 1</small>
+                <p>Terminal 1</p>
               </div>
             </div>
           </div>
