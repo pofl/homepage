@@ -15,18 +15,21 @@
         --line: #c9d1c5;
         --onground: #c35b3e;
         --flight: #486b58;
+        --flight-dark: color-mix(in srgb, var(--flight) 80%, black 20%);
+        --flight-darker: color-mix(in srgb, var(--flight) 60%, black 40%);
         --sans: 'Lato', sans-serif;
         --serif: 'Playfair Display', serif;
       }
       body {
         margin: 0;
         background: #f5f2e9;
-        color: var(--ink);
+        color: var(--flight-dark);
         font-family: var(--sans);
         font-size: 16px;
         font-weight: 400;
         line-height: 1.5;
         font-size-adjust: from-font;
+        border-color: var(--flight-darker);
       }
       main {
         box-sizing: border-box;
@@ -58,6 +61,7 @@
         h1 {
           font: 600 clamp(42px, 7vw, 82px)/0.96 var(--serif);
           margin: 24px 0;
+          color: var(--flight-darker);
         }
         h1 span {
           color: var(--onground);
@@ -88,6 +92,7 @@
         h2 {
           font: 600 clamp(24px, 3vw, 32px)/1 var(--serif);
           margin: 0;
+          color: var(--flight-darker);
         }
         .leg {
           display: grid;
@@ -154,7 +159,6 @@
           }
         }
         .service {
-          color: var(--flight);
           font-weight: 700;
           font-size: 16px;
           line-height: 1.5;
